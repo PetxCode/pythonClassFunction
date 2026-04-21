@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: "2026-04-18T00:50:37Z"
+  generation: 1
+  labels:
+    app: node-start
+  name: node-start
+  namespace: default
+  resourceVersion: "1250"
+  uid: 3656ce81-3737-47ed-be1e-a9c662db2a36
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: node-start
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: node-start
+    spec:
+      containers:
+        - image: codelabaj/node-start
+          imagePullPolicy: Always
+          name: node-start
+          ports:
+            - containerPort: 3001
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status: {}

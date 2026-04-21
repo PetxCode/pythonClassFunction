@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-04-18T01:02:55Z"
+  labels:
+    app: node-start
+  name: node-start
+  namespace: default
+  resourceVersion: "2230"
+  uid: ae09b915-19b3-46ec-8020-ae2f2671c601
+spec:
+  allocateLoadBalancerNodePorts: true
+  clusterIP: 10.102.208.57
+  clusterIPs:
+  - 10.102.208.57
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 31069
+    port: 80
+    protocol: TCP
+    targetPort: 3001
+  selector:
+    app: node-start
+  sessionAffinity: None
+  type: LoadBalancer
+status:
+  loadBalancer: {}
