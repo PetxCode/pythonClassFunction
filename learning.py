@@ -90,16 +90,16 @@ print("")
 print("")
 print("")
 
-# def division():
-#     try: 
-#         inputValue = int(input("Enter the value: "))
-#         7/inputValue
-#         raise ValueError("Please enter a Number")
+def division():
+    try: 
+        inputValue = int(input("Enter the value: "))
+        7/inputValue
+        raise ValueError("Please enter a Number")
     
-#     except:
-#         print("")
+    except:
+        print("")
 
-# print(division())
+print(division())
 
 try:
     raise ValueError("Your value should be a Number")
